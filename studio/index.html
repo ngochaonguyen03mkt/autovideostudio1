@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Edit AI Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7.5' fill='%23ffffff'/%3E%3Cpath d='M8.5 8.5H18M8.5 8.5V23.5H23.5V15.5' stroke='%2309090a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpolygon points='13.5,12.5 13.5,19.5 19.2,16' fill='%2309090a'/%3E%3Cpath d='M22.5 6L23.5 8.8L26.3 9.8L23.5 10.8L22.5 13.6L21.5 10.8L18.7 9.8L21.5 8.8Z' fill='%2309090a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/studio/vendor/tabler-icons/tabler-icons.min.css">
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<header id="top">
+  <div class="logo">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.5 8.5H18M8.5 8.5V23.5H23.5V15.5" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="13.5,12.5 13.5,19.5 19.2,16" fill="currentColor"/>
+        <path d="M22.5 6L23.5 8.8L26.3 9.8L23.5 10.8L22.5 13.6L21.5 10.8L18.7 9.8L21.5 8.8Z" fill="currentColor"/>
+      </svg>
+    </span>
+    <b>Edit AI Video</b><span class="ver" id="ver">2.0</span>
+  </div>
+  <div class="sep"></div>
+  <button id="homebtn" class="ghost" title="Trang chủ / Danh sách dự án"><i class="ti ti-home"></i> Trang chủ</button>
+  <div class="proj"><i class="ti ti-folder"></i><span id="ptag">—</span><span id="status" class="status">Đã lưu</span></div>
+  <div class="tbtns">
+    <button id="undo" class="icon" title="Hoàn tác (⌘Z)"><i class="ti ti-arrow-back-up"></i></button>
+    <button id="redo" class="icon" title="Làm lại (⇧⌘Z)"><i class="ti ti-arrow-forward-up"></i></button>
+  </div>
+  <div class="grow"></div>
+  <span class="aspect" id="aspect" title="Khổ hình">9:16</span>
+  <div class="laywrap">
+    <button id="layoutbtn" class="ghost" title="Tuỳ chỉnh bố cục giao diện"><i class="ti ti-layout-board"></i> Bố cục <i class="ti ti-chevron-down" style="font-size:12px"></i></button>
+    <div id="layoutmenu" hidden>
+      <button data-lay="default"><i class="ti ti-check"></i><span>Mặc định</span></button>
+      <button data-lay="portrait"><i class="ti ti-check"></i><span>Dọc</span></button>
+      <div class="lsep"></div>
+      <button data-lay-tog="lib"><i class="ti ti-check"></i><span>Thư viện (Media)</span></button>
+      <button data-lay-tog="insp"><i class="ti ti-check"></i><span>Thuộc tính</span></button>
+      <div class="lsep"></div>
+      <button data-lay-reset="1"><i class="ti ti-rotate"></i><span>Đặt lại bố cục tuỳ chỉnh</span></button>
+    </div>
+  </div>
+  <button id="fitall" class="icon" title="Vừa khung: preview + timeline (⇧Z)"><i class="ti ti-arrows-minimize"></i></button>
+  <div class="selwrap" title="Mở lại một bản lưu"><i class="ti ti-history"></i><select id="history"><option value="">Lịch sử</option></select></div>
+  <button id="newproj" class="ghost" title="Tạo dự án từ một video thô"><i class="ti ti-video-plus"></i> Video mới</button>
+  <button id="save" class="sec" title="Lưu (⌘S)"><i class="ti ti-device-floppy"></i> Lưu</button>
+  <button id="export" class="primary"><i class="ti ti-upload"></i> Xuất</button>
+</header>
+
+<main>
+  <nav id="rail"></nav>
+  <aside id="lib">
+    <div class="libhead"><b id="libtitle">Media</b><div class="grow"></div><span id="libact"></span></div>
+    <div class="libsearch" id="libsearch"><i class="ti ti-search"></i><input id="search" placeholder="Tìm…"></div>
+    <div id="libbody"></div>
+  </aside>
+
+  <section id="center">
+    <div id="stagewrap">
+      <div id="stagebox">
+        <iframe id="frame" src="/engine/index.html" scrolling="no"></iframe>
+        <div id="overlay"></div>
+      </div>
+    </div>
+    <div id="controls">
+      <div class="cl">
+        <span class="aspect sm" id="aspect2">9:16</span>
+        <button class="icon tog" id="safebtn" title="Vùng an toàn (không bị nút TikTok/Reels che)"><i class="ti ti-shield-check"></i></button>
+        <button class="icon tog" id="facebtn" title="Vùng mặt"><i class="ti ti-face-id"></i></button>
+        <input type="checkbox" id="safe" hidden><input type="checkbox" id="face" hidden>
+      </div>
+      <div class="cc">
+        <button class="icon" id="stepb" title="Lùi 1 khung (←)"><i class="ti ti-player-skip-back"></i></button>
+        <button id="play" class="playbtn" title="Phát / dừng (Space)"><i class="ti ti-player-play-filled"></i></button>
+        <button class="icon" id="stepf" title="Tiến 1 khung (→)"><i class="ti ti-player-skip-forward"></i></button>
+        <span class="tc"><span id="time">0:00.00</span><span class="dur" id="durtc">/ 0:00.00</span></span>
+      </div>
+      <div class="cr">
+        <button class="icon" id="expand" title="Phóng to preview"><i class="ti ti-arrows-maximize"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="right"><div id="insp"></div></aside>
+</main>
+
+<footer id="tlwrap">
+  <div id="tlhead">
+    <div class="tools">
+      <button class="tlbtn" id="tsplit" title="Tách đoạn video hoặc âm thanh tại playhead (⌘B)"><i class="ti ti-scissors"></i> Tách</button>
+      <button class="tlbtn" id="tdup" title="Nhân bản đoạn đang chọn (⌘D)"><i class="ti ti-copy"></i> Nhân bản</button>
+      <button class="tlbtn" id="textract" title="Trích xuất âm thanh từ video ra track riêng"><i class="ti ti-wave-sine"></i> Trích xuất âm thanh</button>
+      <button class="icon" id="tdel" title="Xoá (Delete) — clip thì tự dồn"><i class="ti ti-trash"></i></button>
+      <span id="tlinfo" class="muted"></span>
+    </div>
+    <div class="grow"></div>
+    <div class="rtools">
+      <button class="tlbtn tog on" id="tmagnet" title="Hít timeline chính về đầu (tự dồn khít từ 0:00, không để khoảng trống)"><i class="ti ti-arrow-bar-to-left"></i> Hít về đầu</button>
+      <button class="tlbtn tog on" id="tsnap" title="Tự động dính thẳng hàng với các track khác"><i class="ti ti-magnet"></i> Thẳng hàng</button>
+      <button class="tlbtn tog on" id="tlink" title="Link timeline: liên kết track chính với âm thanh, phụ đề, graphic"><i class="ti ti-link"></i> Link</button>
+      <span class="vsep"></span>
+    </div>
+    <div class="zoomer">
+      <button class="icon" id="zout" title="Thu nhỏ (-)"><i class="ti ti-zoom-out"></i></button>
+      <input type="range" id="zoom" min="8" max="300" value="60">
+      <button class="icon" id="zin" title="Phóng to (+)"><i class="ti ti-zoom-in"></i></button>
+      <button class="icon" id="zfit" title="Vừa timeline"><i class="ti ti-arrows-horizontal"></i></button>
+    </div>
+  </div>
+  <div id="tl">
+    <div id="tllabels"></div>
+    <div id="tlscroll"><div id="tlinner"><div id="ruler"></div><div id="tracks"></div><div id="playhead"></div></div></div>
+  </div>
+</footer>
+
+<aside id="chatdock"></aside>
+
+<section id="home" hidden>
+  <aside class="hside">
+    <div class="hbrand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.5 8.5H18M8.5 8.5V23.5H23.5V15.5" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="13.5,12.5 13.5,19.5 19.2,16" fill="currentColor"/>
+          <path d="M22.5 6L23.5 8.8L26.3 9.8L23.5 10.8L22.5 13.6L21.5 10.8L18.7 9.8L21.5 8.8Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <div><b>Edit AI Video</b><small>Studio dựng video</small></div>
+    </div>
+    <nav class="hnav">
+      <button class="on" data-hact="home"><i class="ti ti-home"></i> Trang chủ</button>
+      <button data-hact="create916"><i class="ti ti-plus"></i> Tạo dự án dọc (9:16)</button>
+      <button data-hact="create169"><i class="ti ti-rectangle"></i> Tạo dự án ngang (16:9)</button>
+      <button data-hact="newraw"><i class="ti ti-video-plus"></i> Nhập video thô (AI)</button>
+      <div class="hsep"></div>
+      <button data-hact="templates"><i class="ti ti-layout-grid"></i> Kho mẫu (Templates)</button>
+      <button data-hact="stylelab"><i class="ti ti-dna"></i> Tạo style AI</button>
+      <button data-hact="batch"><i class="ti ti-table"></i> Làm hàng loạt</button>
+      <button data-hact="resume"><i class="ti ti-arrow-right"></i> Vào khung edit trống</button>
+    </nav>
+  </aside>
+  <div class="hmain">
+    <div class="hhero">
+      <div class="hhero-copy">
+        <h1>Bắt đầu dự án mới</h1>
+        <p>Tạo timeline trống để tự dựng hoặc nhập video để AI tự cắt ghép và lên phụ đề.</p>
+      </div>
+      <div class="hhero-acts">
+        <button class="primary big" data-hact="create916"><i class="ti ti-plus"></i> Tạo dự án mới (9:16)</button>
+        <button class="big" data-hact="create169"><i class="ti ti-device-tv"></i> Dự án ngang (16:9)</button>
+        <button class="big" data-hact="newraw"><i class="ti ti-video-plus"></i> Nhập video thô</button>
+      </div>
+    </div>
+    <div class="htools">
+      <div class="htcard" data-hact="topic"><i class="ti ti-sparkles"></i><div><b>Chủ đề → Video</b><small>Gõ chủ đề, AI tự viết kịch bản & giọng đọc</small></div></div>
+      <div class="htcard" data-hact="longform"><i class="ti ti-scissors"></i><div><b>Video dài → Clip ngắn</b><small>Tự tách podcast / livestream thành clip</small></div></div>
+      <div class="htcard" data-hact="autopilot"><i class="ti ti-rocket"></i><div><b>Tự lái (Autopilot)</b><small>Thả video thô để tự dựng hoàn chỉnh</small></div></div>
+      <div class="htcard" data-hact="stylelab"><i class="ti ti-dna"></i><div><b>Clone Style AI</b><small>Giải mã phong cách từ video bất kỳ</small></div></div>
+    </div>
+    <div class="hphead">
+      <h2>Dự án đang edit <span id="hpcount" class="muted"></span></h2>
+      <div class="grow"></div>
+      <div class="hpsearch"><i class="ti ti-search"></i><input id="hpq" placeholder="Tìm tên dự án…"></div>
+      <button class="icon" id="hprefresh" title="Làm mới danh sách"><i class="ti ti-refresh"></i></button>
+    </div>
+    <div id="hpgrid" class="hpgrid"></div>
+  </div>
+</section>
+
+<div id="modal" hidden><div class="box" id="modalbox"></div></div>
+<audio id="voice" preload="auto"></audio>
+<script src="/studio/clips.js"></script>
+<script src="/studio/library.js"></script>
+<script src="/studio/studio.js"></script>
+</body>
+</html>

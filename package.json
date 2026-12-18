@@ -1,0 +1,14 @@
+{
+  "name": "edit-ai-video",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Edit AI Video desktop application",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "server": "node studio/server.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.0"
+  }
+}
